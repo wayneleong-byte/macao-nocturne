@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-github/
+artifacts/
+.env
+.env.*
+*.log
+.DS_Store
+.qoder/
+*.qoder.site

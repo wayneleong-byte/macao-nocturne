@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10171b" />
+  <meta name="description" content="以程式生成的澳門夜景微縮世界。探索世遺街區與輕軌、氹仔客運碼頭及海上機場，三個可互動的城市切片。" />
+  <title>NOCTURNE — 澳門夜景</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131d22'/%3E%3Cpath d='M8 23V9l16 14V9M8 27h16' stroke='%23ddb983' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <main id="app">
+    <div id="scene" role="img" aria-label="澳門夜景互動 3D 微縮場景。拖曳旋轉、滾輪或雙指縮放。"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="Nocturne 主頁"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 23V7l20 16V7M5 28h20"/></svg><span>NOCTURNE<span class="wordmark-sub">MACAO AFTER HOURS</span></span></a>
+      <div class="edition"><span class="status-dot"></span>一座澳門，三種夜色 <span class="edition-no">MACAO EDITION</span></div>
+      <button class="icon-button" id="info-toggle" aria-label="作品資訊" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="M12 11v6m0-10v1"/></svg></button>
+    </header>
+    <nav class="scene-selector" aria-label="選擇澳門場景">
+      <span class="scene-selector-label">探索澳門 <small>EXPLORE</small></span>
+      <button data-scene="city" class="scene-option active" aria-pressed="true"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 21h26M6 21V10h20v11M9 10V6h14v4M12 6l4-4 4 4M10 21v-5h3v5m6 0v-5h3v5M16 9v3"/></svg><span>澳門街區<small>THE CITY</small></span></button>
+      <button data-scene="harbour" class="scene-option" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="m4 15 3 5h17l5-5ZM9 15V8h14l3 7M13 8V5h7v3M3 23l4-1 5 1 5-1 5 1 6-1M12 11h3m3 0h3"/></svg><span>氹仔碼頭<small>THE HARBOUR</small></span></button>
+      <button data-scene="airport" class="scene-option" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="m4 16 10-4V4l2-2 2 2v8l10 4v3l-10-2v4l3 2H11l3-2v-4L4 19Z"/></svg><span>澳門機場<small>THE AIRPORT</small></span></button>
+    </nav>
+    <section class="title-block" aria-labelledby="title">
+      <p class="eyebrow" id="scene-eyebrow">MACAO / CITY IN SECTION</p>
+      <h1 id="title"><span id="scene-title">澳門街區</span><span id="scene-subtitle">Heritage above. Stories below.</span></h1>
+      <p class="intro" id="scene-intro">葡式街屋、大三巴與金色天際線。<br>沿著輕軌，走進城市的另一面。</p>
+      <div class="coordinates"><span>22°11′ N &nbsp; 113°32′ E &nbsp; / &nbsp; MACAO</span><span id="scene-note">地標拼接 · 非真實線網</span></div>
+    </section>
+    <nav class="level-nav" aria-label="觀察視角">
+      <p class="micro-heading">觀察視角 <span>VIEW</span></p>
+      <div id="view-list"></div>
+    </nav>
+    <aside class="live-panel" aria-label="模擬場景狀態">
+      <div class="live-heading"><span class="status-dot"></span>微縮夜景 <time id="city-clock">23:48:00</time></div>
+      <div class="service"><span id="primary-badge" class="line-badge amber">L</span><div><b id="primary-name">澳門輕軌</b><span id="train-status">輕軌進站中</span></div><span class="service-track"><i id="train-track"></i></span></div>
+      <div class="service"><span id="secondary-badge" class="line-badge teal">B</span><div><b id="secondary-name">交叉隧道</b><span id="deep-status">隧道運行中</span></div><span class="service-direction">↗</span></div>
+      <div class="traffic-status"><span id="activity-label">地面號誌</span><span class="traffic-dots" id="traffic-dots"><i id="red-light"></i><i id="amber-light"></i><i id="green-light"></i></span><span id="crosswalk-status">車輛通行</span></div>
+    </aside>
+    <aside class="info-panel" id="info-panel" hidden>
+      <p class="eyebrow">ABOUT THESE MINIATURES</p><h2>看見澳門的另一面。</h2>
+      <p>從大三巴的石雕、葡式街屋，到高速客船與海上跑道，所有幾何、紋理與燈光皆由程式生成，沒有下載圖片或預製模型。</p>
+      <p>這是澳門意象的藝術微縮場景：地標位置、建築比例、地下輕軌與交通路徑經過重組，不代表實際地圖、線網、航班或空管運作。</p>
+      <dl><div><dt>場景</dt><dd id="info-scene">地標拼接 · 非真實線網</dd></div><div><dt>時間</dt><dd>72 秒循環 · 可暫停及拖動時間軸</dd></div><div><dt>探索</dt><dd>拖曳環繞 360° · 雙指或滾輪縮放</dd></div></dl>
+      <p class="info-note">快捷鍵：空白鍵 暫停 · R 重設視角 · H 隱藏介面<br>閒置 4.5 秒後恢復緩慢環繞。</p>
+      <p class="source-links">參考：<a href="https://www.macaotourism.gov.mo/es/article/before-you-travel/local-transportation" target="_blank" rel="noreferrer">澳門交通</a> · <a href="https://www.mlm.com.mo/en/ocean_cruiser.html" target="_blank" rel="noreferrer">濱海巡航列車</a> · <a href="https://www.macau-airport.com/en/about-us/about-mia/airport-capacity" target="_blank" rel="noreferrer">澳門機場</a></p>
+    </aside>
+    <div id="loading"><span class="loading-mark">N</span><span id="loading-text">正在點亮澳門的夜色</span><div class="loading-line"></div></div>
+    <div class="scene-caption"><span class="caption-rule"></span><span id="view-caption">一座澳門，盛著幾個世紀的光。</span></div>
+    <footer class="control-dock">
+      <div class="playback-controls"><button id="play-toggle" class="icon-button" aria-label="暫停動畫" aria-pressed="false"><svg id="pause-icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><svg id="play-icon" viewBox="0 0 24 24" hidden><path d="m8 5 11 7-11 7Z"/></svg></button><span class="playback-label" id="playback-label">即時漫遊</span><button id="speed-toggle" aria-label="播放速度 1 倍">1×</button></div>
+      <div class="timeline"><span id="elapsed">00:00</span><input id="scrubber" type="range" min="0" max="72" value="0" step="0.01" aria-label="循環時間軸"/><span>01:12</span><span class="loop-symbol" title="循環播放">∞</span></div>
+      <div class="view-controls"><button id="orbit-toggle" class="text-button active" aria-pressed="true" title="自動環繞"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="1.5"/></svg><span>自動環繞</span></button><span class="control-divider"></span><button id="reset-view" class="icon-button" aria-label="重設視角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="fullscreen" class="icon-button" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+    </footer>
+    <div class="bottom-note"><span>100% PROCEDURAL <i></i> MACAO IN MINIATURE</span><span class="gesture-hint">拖曳旋轉 <b>·</b> 滾輪縮放 <b>·</b> 觸控探索</span><span>ARTISTIC INTERPRETATION</span></div>
+    <button id="restore-ui" hidden aria-label="顯示介面">顯示介面 · H</button>
+    <div id="toast" role="status"></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
